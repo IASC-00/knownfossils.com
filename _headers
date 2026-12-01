@@ -1,0 +1,11 @@
+# Cloudflare Pages reads this file; GitHub Pages ignores it.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://stats.knownfossils.com; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://stats.knownfossils.com; base-uri 'self'; form-action 'self' https://app.kit.com; frame-ancestors 'none'
+/assets/*
+  Cache-Control: public, max-age=604800
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
