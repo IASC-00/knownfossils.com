@@ -325,3 +325,20 @@ sup.ref a { text-decoration: none; font-size: 0.75em; padding: 0 0.1em; }
 .model3d button { display: block; width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--line, #c9d1cc); background: transparent; color: inherit; font: inherit; font-weight: 600; letter-spacing: .04em; cursor: pointer; }
 .model3d button:hover, .model3d button:focus-visible { background: rgba(0, 0, 0, .04); }
 .model3d .viewer3d { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; }
+
+/* Home only: bold dark opening (direction A). Other pages keep the museum look. */
+.hero-bold { position: relative; overflow: hidden; background: #101614; color: #f4efe4; padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5rem); }
+.hero-bold .wrap { position: relative; z-index: 1; }
+.hero-bold .kicker { color: #d9735a; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 1rem; }
+.hero-bold h1 { font-family: "Playfair Display", Georgia, serif; color: #f4efe4; font-size: clamp(2.6rem, 7vw, 6.2rem); line-height: 0.95; max-width: 13ch; margin: 0 0 1.25rem; }
+.hero-bold h1 em { color: #d9735a; }
+.hero-bold .lede-b { color: #a9b3ab; font-size: 1.1rem; max-width: 44ch; line-height: 1.5; }
+.hero-bold .button.primary { background: #d9735a; border-color: #d9735a; color: #101614; }
+.hero-bold .button.quiet { background: transparent; color: #f4efe4; border-color: #f4efe4; }
+.hero-bold .sil-big, .hero-bold .sil-small { position: absolute; pointer-events: none; filter: invert(1); }
+.hero-bold .sil-big { right: -4%; bottom: -6%; width: min(80vw, 900px); opacity: 0.1; animation: kf-drift 16s ease-in-out infinite alternate; }
+.hero-bold .sil-small { left: 3%; bottom: 8%; width: min(36vw, 400px); opacity: 0.2; animation: kf-bob 10s ease-in-out infinite alternate; }
+.hero-note { font-size: 0.95rem; color: var(--ink-dim, #5c6a62); }
+@keyframes kf-drift { from { transform: translateX(0); } to { transform: translateX(-40px); } }
+@keyframes kf-bob { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+@media (prefers-reduced-motion: reduce) { .hero-bold .sil-big, .hero-bold .sil-small { animation: none; } }
