@@ -319,3 +319,9 @@ sup.ref a { text-decoration: none; font-size: 0.75em; padding: 0 0.1em; }
 .counties summary { cursor: pointer; padding: 0.8rem 0; font-weight: 600; }
 .counties summary .dim { font-weight: 400; margin-left: 0.75rem; }
 .actions + .dim { margin-top: 1.25rem; }
+
+/* 3D models: a plain button until the reader asks for the viewer */
+.model3d { margin: 2rem 0; }
+.model3d button { display: block; width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--line, #c9d1cc); background: transparent; color: inherit; font: inherit; font-weight: 600; letter-spacing: .04em; cursor: pointer; }
+.model3d button:hover, .model3d button:focus-visible { background: rgba(0, 0, 0, .04); }
+.model3d .viewer3d { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; }
