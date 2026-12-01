@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://sketchfab.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Dino Lane: send dinosaurs down the lane | Known Fossils</title>
+<meta name="description" content="A lane battle game with real dinosaurs. Spend bones to send meat-eaters and plant-eaters down the lane, and see what each one ate and when it lived.">
+<link rel="canonical" href="https://www.knownfossils.com/play/">
+<meta name="theme-color" content="#E7ECE8">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=a3183f5d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Known Fossils">
+<meta property="og:title" content="Dino Lane: send dinosaurs down the lane | Known Fossils">
+<meta property="og:description" content="A lane battle game with real dinosaurs. Spend bones to send meat-eaters and plant-eaters down the lane, and see what each one ate and when it lived.">
+<meta property="og:url" content="https://www.knownfossils.com/play/">
+<meta property="og:image" content="https://www.knownfossils.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Known Fossils: Real dinosaurs, straight from the fossils.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dino Lane: send dinosaurs down the lane | Known Fossils">
+<meta name="twitter:description" content="A lane battle game with real dinosaurs. Spend bones to send meat-eaters and plant-eaters down the lane, and see what each one ate and when it lived.">
+<meta name="twitter:image" content="https://www.knownfossils.com/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="Known Fossils: Real dinosaurs, straight from the fossils.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.knownfossils.com/"},{"@type":"ListItem","position":2,"name":"Play","item":"https://www.knownfossils.com/play/"}]},{"@type":"Article","@id":"https://www.knownfossils.com/play/#page","url":"https://www.knownfossils.com/play/","name":"Dino Lane: send dinosaurs down the lane | Known Fossils","description":"A lane battle game with real dinosaurs. Spend bones to send meat-eaters and plant-eaters down the lane, and see what each one ate and when it lived.","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Known Fossils","url":"https://www.knownfossils.com/"},"headline":"Dino Lane","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"Known Fossils","url":"https://www.knownfossils.com/"},"publisher":{"@type":"Organization","name":"Known Fossils","url":"https://www.knownfossils.com/","logo":{"@type":"ImageObject","url":"https://www.knownfossils.com/assets/brand/icon-512.png"}},"mainEntityOfPage":"https://www.knownfossils.com/play/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-row">
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="nav" aria-label="Main">
+        <ul>
+          <li><a href="/registry/">Registry</a></li><li><a href="/dinosaurs/">Dinosaurs</a></li><li><a href="/continents/">Continents</a></li><li><a href="/sea-reptiles/">Sea reptiles</a></li><li><a href="/flying-reptiles/">Flying reptiles</a></li><li><a href="/footprints/">Footprints</a></li><li><a href="/weights/">Weights</a></li><li><a href="/new-species/">New species</a></li><li><a href="/about/">About</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/credits/">Sources</a></li><li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
+    <a class="brand" href="/"><img class="logo" src="/assets/brand/logo.svg" alt="Known Fossils" width="200" height="28"></a>
+    <a class="head-link" href="/registry/">Registry</a>
+  </div>
+</header>
+<main id="main" class="game">
+  <section class="hero-bold band" aria-labelledby="h-play"><img class="sil-small" src="/assets/silhouettes/triceratops-horridus.svg" alt="" width="400" height="200"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Play</li></ol></nav>
+    <h1 id="h-play">Dino Lane</h1>
+    <p class="lede-b">Spend bones to send dinosaurs down the lane. Meat-eaters fight, plant-eaters take hits. Each unit shows what it ate and when it lived.</p>
+  </div></section>
+  <div class="wrap">
+    <canvas id="field" width="880" height="360" aria-label="Battle lane" role="img"></canvas>
+    <div class="bar" id="buttons"></div>
+    <p id="status" role="status"></p>
+    <p class="dim">Bones: <span id="bones">0</span> · Era: <span id="era">Triassic</span> · <button id="restart" type="button">Start again</button></p>
+    <p class="dim">Facts from the site's dinosaur pages, which cite the Paleobiology Database (CC0). Figures are approximate and for play, not a scientific simulation.</p>
+  </div>
+</main>
+<script src="/assets/js/play-game.js" defer></script>
+<footer class="site-foot">
+  <div class="wrap cols">
+    <div>
+      <a class="brand" href="/"><img class="logo" src="/assets/brand/logo.svg" alt="Known Fossils" width="200" height="28"></a>
+      <p>Made by Known Fossils in Philadelphia.</p>
+    </div>
+    
+    <div>
+      <p class="label">Follow</p>
+      <ul>
+        <li><a href="https://www.youtube.com/@knownfossils">YouTube</a></li><li><a href="https://www.facebook.com/profile.php?id=61596962736616">Facebook</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label">Site</p>
+      <ul>
+        <li><a href="/registry/">Registry</a></li><li><a href="/dinosaurs/">Dinosaurs</a></li><li><a href="/continents/">Continents</a></li><li><a href="/sea-reptiles/">Sea reptiles</a></li><li><a href="/flying-reptiles/">Flying reptiles</a></li><li><a href="/footprints/">Footprints</a></li><li><a href="/weights/">Weights</a></li><li><a href="/new-species/">New species</a></li><li><a href="/about/">About</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/credits/">Sources</a></li><li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    
+  </div>
+  <div class="wrap foot-base">
+    <ul class="legal">
+      <li><a href="/terms/">Terms</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/accessibility/">Accessibility</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/credits/">Sources</a></li>
+    </ul>
+    <p class="copy"><a href="mailto:hello@knownfossils.com">hello@knownfossils.com</a> &middot; &copy; 2026 Known Fossils. Third-party images and data keep their own licenses; see <a href="/credits/">Sources</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

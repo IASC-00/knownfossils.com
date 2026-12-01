@@ -342,3 +342,25 @@ sup.ref a { text-decoration: none; font-size: 0.75em; padding: 0 0.1em; }
 @keyframes kf-drift { from { transform: translateX(0); } to { transform: translateX(-40px); } }
 @keyframes kf-bob { from { transform: translateY(0); } to { transform: translateY(-20px); } }
 @media (prefers-reduced-motion: reduce) { .hero-bold .sil-big, .hero-bold .sil-small { animation: none; } }
+/* Dinosaur list: dark band across the top (same look as the home opening). */
+.hero-bold.band { padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(2rem, 4vw, 3rem); }
+.hero-bold.band h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); margin-bottom: 0.75rem; }
+.hero-bold.band .crumbs ol { color: #a9b3ab; }
+.hero-bold.band .crumbs a { color: #f4efe4; }
+.hero-bold.band input[type="search"] { background: #f4efe4; color: #101614; border: 0; padding: 0.5rem 0.75rem; font: inherit; width: min(22rem, 90vw); }
+.hero-bold.band .dim { color: #a9b3ab; }
+.hero-bold.band label { color: #f4efe4; }
+/* Dino Lane game page */
+#field { width: 100%; height: auto; background: #101614; display: block; }
+.game .bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+.game .bar button { font: inherit; padding: 0.6rem 0.9rem; border: 1px solid var(--ink); background: #fff; cursor: pointer; text-align: left; }
+.game .bar button:disabled { opacity: 0.4; cursor: default; }
+.game .bar small { display: block; color: var(--dim); }
+/* Dino Lane buttons: bolder cards with the unit's silhouette */
+.game .bar button { display: flex; align-items: center; gap: 0.6rem; background: #17211C; color: #f4efe4; border: 0; min-width: 12rem; }
+.game .bar button:not(:disabled):hover { background: #9E3B2A; }
+.game .bar button small { color: #a9b3ab; }
+.game .bar button img { background: transparent; }
+/* First-person dig site view */
+.walk-box { width: 100%; aspect-ratio: 16 / 9; background: #101614; overflow: hidden; cursor: pointer; }
+.walk-box canvas { width: 100%; height: 100%; display: block; }
