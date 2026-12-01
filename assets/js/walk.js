@@ -36,11 +36,24 @@ function sprite(src, metres) {
   return new Promise((resolve) => {
     const img = new Image();
     img.onload = () => {
-      const W = 512, H = Math.round(W * img.naturalHeight / img.naturalWidth);
+      // Draw the whole file, then crop to the animal's own outline (drop empty margins),
+      // so the plane's width is the body length and its bottom edge is the feet.
+      const W0 = 1024, H0 = Math.round(W0 * img.naturalHeight / img.naturalWidth);
+      const full = document.createElement("canvas");
+      full.width = W0; full.height = H0;
+      const fg = full.getContext("2d");
+      fg.drawImage(img, 0, 0, W0, H0);
+      const d0 = fg.getImageData(0, 0, W0, H0).data;
+      let x0 = W0, x1 = 0, y0 = H0, y1 = 0;
+      for (let y = 0; y < H0; y++) for (let x = 0; x < W0; x++) {
+        if (d0[(y * W0 + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      const cw = Math.max(1, x1 - x0 + 1), ch = Math.max(1, y1 - y0 + 1);
+      const W = 512, H = Math.round(W * ch / cw);
       const c = document.createElement("canvas");
       c.width = W; c.height = H;
       const g = c.getContext("2d");
-      g.drawImage(img, 0, 0, W, H);
+      g.drawImage(full, x0, y0, cw, ch, 0, 0, W, H);
       const d = g.getImageData(0, 0, W, H);
       for (let i = 0; i < d.data.length; i += 4) {
         d.data[i] = CREAM[0]; d.data[i + 1] = CREAM[1]; d.data[i + 2] = CREAM[2];
@@ -60,6 +73,10 @@ function sprite(src, metres) {
 }
 
 const animals = [];
+// A 1.7 m person-height post at the front, so sizes read against something human.
+const post = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.7, 0.3), new THREE.MeshBasicMaterial({ color: "#9E3B2A" }));
+post.position.set(0, 0.85, 6);
+scene.add(post);
 const COLS = 5, GAP = 24;
 DATA.forEach((row, i) => {
   const col = i % COLS, line = Math.floor(i / COLS);
