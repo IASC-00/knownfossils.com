@@ -373,3 +373,23 @@ sup.ref a { text-decoration: none; font-size: 0.75em; padding: 0 0.1em; }
 .clue-card .choices button, .clue-card > button { font: inherit; padding: 0.6rem 0.9rem; border: 1px solid var(--ink); background: #fff; cursor: pointer; }
 .clue-card .choices button:disabled { opacity: 0.5; cursor: default; }
 .clue-card .choices button:not(:disabled):hover, .clue-card > button:hover { background: var(--ink); color: var(--paper); }
+
+/* Video pages (/videos/<slug>/): number, title and date, the player beside them on wide screens, then the text. */
+.vp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 clamp(2rem, 5vw, 4.5rem); }
+.key-num { margin: 0 0 0.5rem; max-width: none; }
+.key-num .n { display: block; font: 700 clamp(4rem, 13vw, 8.5rem)/1.1 var(--display); color: var(--ink); }
+.key-num .u { display: block; margin-top: 0.25rem; font: 600 0.6875rem/1.5 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.vp-player { margin: 1.5rem 0 2rem; max-width: 20rem; }
+.vp-player iframe { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border: 0; background: var(--night); }
+.vp-player figcaption { margin-top: 0.6rem; font-size: 0.8125rem; color: var(--dim); }
+.vp-body { max-width: 42rem; }
+.vp-body h2 { margin-top: 2.5rem; }
+.vp-body h2:first-child { margin-top: 0; }
+.vp-text p { overflow-wrap: anywhere; }
+.vids .dim { display: block; font-size: 0.875rem; margin-top: 0.25rem; }
+@media (min-width: 56rem) {
+  .vp { grid-template-columns: minmax(0, 1fr) 20rem; grid-template-areas: "head player" "body player"; }
+  .vp-head { grid-area: head; }
+  .vp-body { grid-area: body; }
+  .vp-player { grid-area: player; margin-top: 0; align-self: start; }
+}
